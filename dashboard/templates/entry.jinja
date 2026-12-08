@@ -19,7 +19,7 @@
       {% if entry.visibility == "internal" %}<span class="tag internal">helpers only</span>{% endif %}
       {% if managed and entry.source %}<a class="tag" href="/s/{{ space.slug }}/source/{{ entry.source | urlpath }}">from {{ entry.source }}</a>{% elif managed %}<span class="tag">from a document</span>{% elif entry.origin == "conversation" %}<span class="tag">from a resolved ticket</span>{% endif %}
       <span class="muted">updated {{ entry.updated_at[:10] }}</span>
-      {% if entry.helpful or entry.unhelpful %}<span class="muted">👍 {{ entry.helpful }} · 👎 {{ entry.unhelpful }}</span>{% endif %}
+      {% with e = entry %}{% include "_votes.jinja" %}{% endwith %}
     </p>
   </article>
   {% if entry.status != "archived" %}

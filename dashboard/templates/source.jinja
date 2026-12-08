@@ -4,7 +4,7 @@
 {% set here = "/s/" ~ space.slug ~ "/source/" ~ (source.ref | urlpath) %}
 {% if editing %}
   <h1>Edit {{ source.title or source.ref }}</h1>
-  <p class="muted">Questions you remove from the text are removed from the knowledge base; ones you reword are replaced.</p>
+  <p class="lede">Questions you remove from the text are removed from the knowledge base; ones you reword are replaced.</p>
   {% with cancel = here %}{% include "_source_form.jinja" %}{% endwith %}
 {% else %}
   <div class="heading-row">
@@ -31,7 +31,7 @@
     </p>
   {% endif %}
   <h2>{{ source.entries | length }} entr{{ "y" if source.entries | length == 1 else "ies" }}</h2>
-  <ul class="small">
+  <ul class="entry-list">
     {% for e in source.entries %}
       <li><a href="/s/{{ space.slug }}/e/{{ e.id }}">{{ e.question }}</a>{% if e.visibility == "internal" %} <span class="tag internal">helpers only</span>{% endif %}</li>
     {% else %}

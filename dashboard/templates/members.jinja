@@ -2,8 +2,8 @@
 {% block title %}Members · Knowledge base{% endblock %}
 {% block content %}
 <h1>Members of {{ space.slug }}</h1>
-<p class="muted">Helpers can see internal entries and propose changes. Admins review proposals, edit entries and manage members. Knowledge base admins have every space already.</p>
-<table class="members">
+<p class="lede">Helpers can see internal entries and propose changes. Admins review proposals, edit entries and manage members. Knowledge base admins have every space already.</p>
+<div class="table-wrap"><table class="members">
   <thead><tr><th>Name</th><th>Slack ID</th><th>Role</th><th></th></tr></thead>
   <tbody>
   {% for m in members %}
@@ -30,7 +30,7 @@
     <tr><td colspan="4" class="muted">No members yet.</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 <h2>Add someone</h2>
 <form method="post" class="inline-form add-member">
   <input type="hidden" name="csrf" value="{{ csrf(request) }}">
