@@ -72,3 +72,7 @@ ignore = ["LOG015"]
 [tool.ruff.lint.isort]
 force-single-line = true
 order-by-type = false
+
+[tool.pytest.ini_options]
+# dashboard/ is a separate app (a submodule) with its own tests
+testpaths = ["tests"]
