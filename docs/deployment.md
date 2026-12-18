@@ -55,6 +55,18 @@ The `local` backend (`DECISION_BACKEND=local`) runs two classifiers inside the a
 
 A message should show up in the heartbeat channel, and the bot should respond to messages in the help channel. If it doesn't, check the app's logs in Orchard and make sure the request URLs in the Slack app (**Event Subscriptions** and **Interactivity & Shortcuts**) match your domain and end in `/slack/events`.
 
+## Moving from Nephthys on Coolify
+
+An instance of the original Nephthys on Coolify moves to Nephthys Plus on Orchard in one deploy, with its tickets, helpers, tags and feedback. The template's **Migrate From Database URL** parameter makes Orchard copy the old database into the new one when it is created, and Nephthys Plus upgrades the copy to its own schema on start. Plus still reads the old environment variable names, such as `HACK_CLUB_AI_API_KEY`, and has every built-in program the original has.
+
+1. In Coolify, open the Nephthys database, turn on **Make it publicly available**, and copy the public Postgres URL. Orchard has to reach it
+2. Stop the Nephthys app in Coolify, so no tickets are written after the copy and two bots don't answer the same channel
+3. Deploy the **Nephthys Plus** template as in [Deploying the template](#2-deploying-the-template), reusing the old app's Slack tokens, signing secret, channel IDs and Program, and paste the URL into **Migrate From Database URL**. Copy any other environment variables you set on Coolify onto the new app
+4. Plus needs more Slack scopes than the original (such as `pins:write` for the channel anchor and `files:read` for FAQ canvases). Paste this repo's [manifest.yml](../manifest.yml) into the Slack app's **App Manifest** page, with your domain in its URLs, and reinstall the app when Slack asks. If the tokens change, update them on the new app
+5. Once the bot works, turn public access off again in Coolify. Keep the old database until you're sure you don't need it
+
+The copy happens once. To retry, delete the new database and deploy again.
+
 ## Optional settings
 
 All of these are template parameters, and map to the environment variables in [configuration.md](configuration.md). To change one later, edit the parameter and redeploy (or edit the environment variable on the app).
