@@ -1,11 +1,9 @@
-"""Copy an existing Nephthys database (such as one on Coolify) into this one.
-
-The entrypoint runs this before the migrations when MIGRATE_FROM_DATABASE_URL
-is set. It brings this database to the schema version of the old one, copies
-every row, and records the import so a restart never repeats it. The normal
-migrations then upgrade the copy to the current schema.
-"""
-
+# Copy an existing Nephthys database (such as one on Coolify) into this one.
+#
+# The entrypoint runs this before the migrations when MIGRATE_FROM_DATABASE_URL
+# is set. It brings this database to the schema version of the old one, copies
+# every row, and records the import so a restart never repeats it. The normal
+# migrations then upgrade the copy to the current schema.
 import asyncio
 import io
 import logging
