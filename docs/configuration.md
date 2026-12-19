@@ -25,6 +25,7 @@ These should always be configured.
 | `SLACK_BTS_CHANNEL` | Required | Support team channel, used for permission checks | _N/A_ |
 | `SLACK_HELP_CHANNEL` | Required | Public channel where questions are asked | _N/A_ |
 | `DATABASE_URL` | Required | PostgreSQL database connection URL | _N/A_ |
+| `MIGRATE_FROM_DATABASE_URL` | Optional | URL of an old Nephthys database to copy into `DATABASE_URL` on start, once. See [Moving from Nephthys on Coolify](deployment.md#moving-from-nephthys-on-coolify) | _Unset_ |
 | `PROGRAM` | Required | Name of a transcript (see `transcripts/` folder) the bot will use for its strings. A name that matches no transcript uses the default strings, which you can customise with the [text variables](#custom-program-text) below | _N/A_ |
 | `APP_TITLE` | Required | A title to be shown to helpers at the top of the App Home, and in the Lobby | _N/A_ |
 | `BASE_URL` | Required | Public HTTPS URL that the bot's web server is accessible from | _N/A_ |

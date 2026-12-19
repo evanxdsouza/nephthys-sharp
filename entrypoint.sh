@@ -43,6 +43,11 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     echo "[entrypoint/ERROR] DATABASE_URL is not set"
     exit 1
   fi
+  # Copy an old Nephthys database (such as one on Coolify) in first, once
+  if [ -n "${MIGRATE_FROM_DATABASE_URL:-}" ]; then
+    echo "[entrypoint/INFO] Importing the database at MIGRATE_FROM_DATABASE_URL"
+    python -m nephthys.migrate_from
+  fi
   piccolo migrations forwards nephthys --trace
   # Sharp without KB_URL runs the knowledge base inside the bot
   # (the same spellings of "on" the bot accepts for SHARP)

@@ -57,15 +57,16 @@ A message should show up in the heartbeat channel, and the bot should respond to
 
 ## Moving from Nephthys on Coolify
 
-An instance of the original Nephthys on Coolify moves to Nephthys Plus on Orchard in one deploy, with its tickets, helpers, tags and feedback. The template's **Migrate From Database URL** parameter makes Orchard copy the old database into the new one when it is created, and Nephthys Plus upgrades the copy to its own schema on start. Plus still reads the old environment variable names, such as `HACK_CLUB_AI_API_KEY`, and has every built-in program the original has.
+An instance of the original Nephthys on Coolify moves to Nephthys Plus on Orchard with its tickets, helpers, tags and feedback. Set `MIGRATE_FROM_DATABASE_URL` on the new app and it copies the old database into its own when it starts, then upgrades the copy to the Plus schema. It does this once: the import is recorded in the new database, so later restarts skip it. Plus still reads the old environment variable names, such as `HACK_CLUB_AI_API_KEY`, and has every built-in program the original has.
 
-1. In Coolify, open the Nephthys database, turn on **Make it publicly available**, and copy the public Postgres URL. Orchard has to reach it
+1. In Coolify, open the Nephthys database, turn on **Make it publicly available**, and copy the public Postgres URL. The new app has to reach it
 2. Stop the Nephthys app in Coolify, so no tickets are written after the copy and two bots don't answer the same channel
-3. Deploy the **Nephthys Plus** template as in [Deploying the template](#2-deploying-the-template), reusing the old app's Slack tokens, signing secret, channel IDs and Program, and paste the URL into **Migrate From Database URL**. Copy any other environment variables you set on Coolify onto the new app
-4. Plus needs more Slack scopes than the original (such as `pins:write` for the channel anchor and `files:read` for FAQ canvases). Paste this repo's [manifest.yml](../manifest.yml) into the Slack app's **App Manifest** page, with your domain in its URLs, and reinstall the app when Slack asks. If the tokens change, update them on the new app
-5. Once the bot works, turn public access off again in Coolify. Keep the old database until you're sure you don't need it
+3. Deploy the **Nephthys Plus** template as in [Deploying the template](#2-deploying-the-template), reusing the old app's Slack tokens, signing secret, channel IDs and Program. Copy any other environment variables you set on Coolify onto the new app
+4. Add `MIGRATE_FROM_DATABASE_URL` with the URL from step 1 as a secret environment variable on the new app, and redeploy. The logs show a `Copied N rows into <table>` line for each table, then the usual migrations
+5. Plus needs more Slack scopes than the original (such as `pins:write` for the channel anchor and `files:read` for FAQ canvases). Paste this repo's [manifest.yml](../manifest.yml) into the Slack app's **App Manifest** page, with your domain in its URLs, and reinstall the app when Slack asks. If the tokens change, update them on the new app
+6. Once the bot works, remove `MIGRATE_FROM_DATABASE_URL` and turn public access off again in Coolify. Keep the old database until you're sure you don't need it
 
-The copy happens once. To retry, delete the new database and deploy again.
+The import replaces whatever the new app wrote on its first start, but it refuses to run on a database that already has tickets. If the import fails, the app doesn't start and the logs say why; fix it and redeploy.
 
 ## Optional settings
 
